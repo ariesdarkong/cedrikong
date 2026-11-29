@@ -1,3 +1,4 @@
+
 /* =========================================================
    WORKDESK NOTES
    Auto-save + IndexedDB attachments + paste + drag/drop
@@ -149,6 +150,9 @@
         clearTimeout(saveTimer);
         saveCurrentNote();
     }
+
+    // Allows the complete backup system to save pending note edits.
+    window.flushWorkDeskNoteSave = flushSave;
 
     function renderNotesList() {
         const list = document.getElementById('notesList');
@@ -663,8 +667,6 @@
                 event.preventDefault();
                 await addFiles(imageFiles);
             }
-
-            // Plain text continues to paste normally into the textarea.
         });
 
         /* DRAG AND DROP */
